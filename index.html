@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Weatherly - A simple, modern weather application">
+    <title>Weatherly</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="app-title">Weatherly</h1>
+            <p class="app-subtitle">Simple weather forecasts</p>
+        </header>
+
+        <main class="main">
+            <section class="input-section">
+                <form id="weather-form" class="weather-form" novalidate>
+                    <div class="form-group">
+                        <label for="api-key" class="form-label">OpenWeatherMap API Key</label>
+                        <input 
+                            type="password" 
+                            id="api-key" 
+                            name="api-key" 
+                            class="form-input" 
+                            placeholder="Enter your API key"
+                            required
+                            autocomplete="off"
+                        >
+                        <span class="form-hint">Get a free key at <a href="https://openweathermap.org/api" target="_blank" rel="noopener">openweathermap.org</a></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city" class="form-label">City</label>
+                            <input 
+                                type="text" 
+                                id="city" 
+                                name="city" 
+                                class="form-input" 
+                                placeholder="e.g., London"
+                                required
+                                autocomplete="off"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="country" class="form-label">Country</label>
+                            <input 
+                                type="text" 
+                                id="country" 
+                                name="country" 
+                                class="form-input" 
+                                placeholder="e.g., UK"
+                                required
+                                autocomplete="off"
+                                maxlength="2"
+                            >
+                            <span class="form-hint">ISO 3166 country code</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="get-weather-btn" class="btn btn-primary">
+                        <span class="btn-text">Get Weather</span>
+                        <span class="btn-loader" aria-hidden="true"></span>
+                    </button>
+                </form>
+
+                <div id="error-message" class="error-message" role="alert" aria-live="polite"></div>
+            </section>
+
+            <section id="weather-section" class="weather-section" hidden>
+                <div class="weather-card">
+                    <div class="weather-header">
+                        <h2 id="location-name" class="location-name"></h2>
+                        <p id="current-date" class="current-date"></p>
+                    </div>
+
+                    <div class="weather-main">
+                        <div class="temperature-container">
+                            <span id="temperature" class="temperature">--</span>
+                            <span class="temperature-unit">°C</span>
+                        </div>
+                        <div class="condition-container">
+                            <img id="weather-icon" class="weather-icon" src="" alt="" aria-hidden="true">
+                            <p id="weather-condition" class="weather-condition">--</p>
+                        </div>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Feels Like</span>
+                            <span id="feels-like" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Humidity</span>
+                            <span id="humidity" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Wind Speed</span>
+                            <span id="wind-speed" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Pressure</span>
+                            <span id="pressure" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Visibility</span>
+                            <span id="visibility" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Sunrise</span>
+                            <span id="sunrise" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Sunset</span>
+                            <span id="sunset" class="detail-value">--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Data provided by <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
